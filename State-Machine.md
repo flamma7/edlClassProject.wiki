@@ -1,16 +1,17 @@
 # State Machine Documentation
 ## Brief
-There are two levels of state machines (SM): **mission level** and **task level**. The mission level SM controls transitions between different task SMs. Each task respectively is its own SM. That is to say, the mission SM's states are SMs themselves, but the task SMs, pictured in green, are just states. 99% of the logic of what the sub does is in the green. 
+There are two levels of state machines (SM): **mission level** and **task level**. The mission level SM controls transitions between different task SMs. Each task respectively is its own SM. That is to say, the mission SM's states are SMs themselves, but the task SMs, pictured in green, are just states. mission_config/config/mission_config.yaml is used to configure both levels of SMs. The mission level SM is configurable via the mission_tasks parameter and the task/<task>/failed_repeat parameter. The task SMs are configurable under the task/<task>/ parameters. 
 
-Let's add some nomenclature: the red are called **states**. The green are called **objectives**. That is to say the mission SM's states are tasks, and the tasks' states are objectives.
-
-Let's look at the Start Gate SM. It has 2 objectives: Search and Attack. 
+![image](State_Machine.png)
 
 ## Launching
 ```
 roslaunch state_machine state_machine.launch
 ```
 ## Structure & Functionality
+Let's add some nomenclature: the red are called **states**. The green are called **objectives** (objtv). That is to say the mission SM's states are tasks, and the tasks' states are objectives. 99% of the logic of what the sub does is in the green task states. 
+
+Let's start at the beginning of the above image. The mission SM first starts with the Start Gate Task. The Start Gate SM starts with the search objective. So, the search objective is the first piece of code to run and have control over the sub. After it completes, the Start Gate SM will execute the Attack objective. Depending on if the Attack objtv returns "task_success" or "task_failure" the mission SM will transfer control to the first objtv in the Dice SM or back to the Search objtv b/c of the failed_repeat : True parameter in mission_config.yaml. 
 
 ## Configuration
 In mission_config/config/mission_config.yaml the state machine can be configured via multiple parameters.
