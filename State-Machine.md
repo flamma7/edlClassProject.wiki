@@ -9,7 +9,7 @@ There are two levels of state machines (SM): **mission level** and **task level*
 roslaunch state_machine state_machine.launch
 ```
 ## Structure & Functionality
-Let's add some nomenclature: the red are called **states**. The green are called **objectives** (objtv). That is to say the mission SM's states are tasks, and the tasks' states are objectives. 99% of the logic of what the sub does is in the green task states. 
+Let's add some nomenclature: the red are called **states**. The green are called **objectives** (objtvs). That is to say the mission SM's states are tasks, and the tasks' states are objectives. 99% of the logic of what the sub does is in the green task states. 
 
 Let's start at the beginning of the above image. The mission SM first starts with the Start Gate Task. The Start Gate SM starts with the search objective. So, the search objective is the first piece of code to run and have control over the sub. After it completes, the Start Gate SM will execute the Attack objective. Depending on if the Attack objtv returns "task_success" or "task_failure" the mission SM will transfer control to the first objtv in the Dice SM or back to the Search objtv b/c of the failed_repeat : True parameter in mission_config.yaml. 
 
